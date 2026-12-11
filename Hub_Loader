@@ -1,6 +1,6 @@
 -- DarknessHub Relay Loader | Hub
 -- Troque COLOQUE_SUA_SCRIPT_KEY pela SCRIPT_KEY configurada no Railway.
-local relayUrl = "https://darkness-relay-production-c87d1d36.up.railway.app/script?key=COLOQUE_SUA_SCRIPT_KEY&file=Hub"
+local relayUrl = "https://darkness-relay-production-c87d1d36.up.railway.app/script?key=LoadUserNamePlayer&file=Hub"
 local ok, response = pcall(function()
     return game:HttpGet(relayUrl)
 end)
