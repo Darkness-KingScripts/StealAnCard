@@ -1,0 +1,22 @@
+-- DarknessHub Relay Loader | Hub
+-- Troque COLOQUE_SUA_SCRIPT_KEY pela SCRIPT_KEY configurada no Railway.
+local relayUrl = "https://darkness-relay-production-c87d1d36.up.railway.app/script?key=COLOQUE_SUA_SCRIPT_KEY&file=Hub"
+local ok, response = pcall(function()
+    return game:HttpGet(relayUrl)
+end)
+
+if not ok or type(response) ~= "string" or response == "" then
+    warn("[DarknessHub] Nao foi possivel buscar o Hub pelo Relay.")
+    return
+end
+
+local compileOk, chunk = pcall(loadstring, response)
+if not compileOk or type(chunk) ~= "function" then
+    warn("[DarknessHub] O Relay retornou um codigo invalido.")
+    return
+end
+
+local runOk, runError = pcall(chunk)
+if not runOk then
+    warn("[DarknessHub] Erro ao iniciar: " .. tostring(runError))
+end
